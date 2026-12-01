@@ -1,0 +1,1583 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- 공개 배포용: 검색 노출을 허용합니다(noindex 제거). 초안으로 되돌릴 때만 noindex를 다시 넣으세요. -->
+<title>매장비움 | 내 기기 팔기 · 렌탈 넘기기</title>
+<meta name="description" content="폐업·이전하는 매장의 서빙로봇, 테이블오더, 키오스크, 주방기기를 버리기 전에 내 기기 팔기·렌탈 넘기기로 먼저 확인하세요. 5가지만 적어 주시면 영업일 24시간 안에 예상 금액을 무료로 알려드립니다.">
+<meta name="theme-color" content="#FFFFFF">
+<meta property="og:title" content="매장비움 | 내 기기 팔기 · 렌탈 넘기기">
+<meta property="og:description" content="내가 산 기기는 제값 받고 팔고, 렌탈 약정 기기는 넘길 매장이 있으면 위약금 없이 넘깁니다. 남은 것만 철거로 연결합니다.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/hero.jpg">
+<!--
+  ┌─ 이 파일에 대해 (제작 메모, 화면에는 안 보임) ─────────────────────────
+  │ 1) 브랜드명은 임시 가명입니다. "매장비움"이 나오는 곳(title, og:title,
+  │    헤더 로고, 푸터, 접수 요약 문구 '[매장비움 견적 요청]')만 바꾸면
+  │    다른 이름으로 교체됩니다.
+  │ 2) 제출 버튼은 입력 내용을 확인 모달로 띄우고, 모달의 '구글폼으로 바로 접수하기'
+  │    버튼으로 실제 구글폼(답변 미리 채우기)에 넘깁니다. 실제 접수는 폼에서
+  │    '제출'을 눌렀을 때 완료됩니다. 연결 지점은 스크립트의 FORM_BASE · FORM_ENTRY.
+  │ 3) 네이버 검색광고로 유입을 사려면, 네이버 광고 등록 기준상 이 페이지
+  │    메인에 '성명 + 연락 가능한 전화번호 또는 이메일'을 표시하고 광고주
+  │    정보와 일치해야 합니다(개인 광고주 기준). 즉 네이버 광고를 쓰는 순간
+  │    실명 노출이 강제됩니다. 익명성 유지가 우선이면 광고 대신 무료 경로를
+  │    쓰고, 광고를 쓸지는 별도 판단이 필요합니다.
+  │    근거: https://ads.naver.com/adguide/28
+  │ 4) 디자인: 토스페이먼츠(Toss Payments) 톤 — Wanted Sans, #3182F6 블루,
+  │    #F2F4F6/#F9FAFB 그레이 표면, 얇은 보더(#E5E8EB). 색·모양을 바꿀 때는
+  │    아래 :root 토큰만 고치면 전체에 반영됩니다.
+  └────────────────────────────────────────────────────────────────────
+-->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" as="style" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
+<style>
+  /* ============ Toss Payments design tokens ============ */
+  :root{
+    --bg:#FFFFFF;
+    --bg-soft:#F9FAFB;
+    --bg-grey:#F2F4F6;
+    --ink:#191F28;
+    --ink-2:#4E5968;
+    --muted:#8B95A1;
+    --line:#E5E8EB;
+    --line-soft:#F2F4F6;
+    --blue:#3182F6;
+    --blue-hover:#1B64DA;
+    --blue-tint:#E8F3FF;
+    --blue-50:#F5F9FF;
+    --ok:#3182F6;
+    --warn:#B45309;
+    --warn-bg:#FFF8ED;
+    --warn-line:#FFE3BC;
+    --danger:#F04452;
+    --radius-lg:24px;
+    --radius:20px;
+    --radius-md:16px;
+    --radius-sm:12px;
+    --shadow-card:0 1px 2px rgba(25,31,40,.03), 0 10px 30px -18px rgba(25,31,40,.18);
+    --shadow-float:0 6px 20px -6px rgba(25,31,40,.14), 0 2px 6px rgba(25,31,40,.04);
+    --font:"Wanted Sans Variable", "Wanted Sans", "Noto Sans KR", -apple-system, BlinkMacSystemFont,
+           "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", system-ui, sans-serif;
+    --maxw:1120px;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:var(--font);font-size:16px;line-height:1.7;
+    letter-spacing:-.012em;
+    font-variant-numeric:tabular-nums;
+    word-break:keep-all;overflow-wrap:break-word;
+    -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+    text-rendering:optimizeLegibility;
+  }
+  h1,h2,h3,h4,p,ul,ol,figure{margin:0}
+  ul,ol{padding:0;list-style:none}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  button{font-family:inherit}
+  .wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 20px}
+  @media (min-width:768px){.wrap{padding:0 32px}}
+  section[id],#quote{scroll-margin-top:76px}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+  /* ---------- header : blur nav + blue pill ---------- */
+  .site-header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(255,255,255,.82);
+    backdrop-filter:saturate(160%) blur(16px);
+    -webkit-backdrop-filter:saturate(160%) blur(16px);
+    border-bottom:1px solid rgba(229,232,235,.7);
+  }
+  .header-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+  .brand{display:inline-flex;align-items:center;gap:9px;flex:0 0 auto}
+  .brand-mark{width:30px;height:30px;flex:0 0 auto;border-radius:9px;display:block}
+  .brand-name{font-size:18px;font-weight:800;letter-spacing:-.03em;color:var(--ink)}
+  .nav-links{display:none;align-items:center;gap:4px;margin-left:auto;margin-right:8px}
+  .nav-links a{
+    font-size:14.5px;font-weight:600;color:var(--ink-2);
+    padding:8px 12px;border-radius:10px;
+    transition:color .15s ease, background-color .15s ease;
+  }
+  .nav-links a:hover{color:var(--blue);background:var(--blue-50)}
+  @media (min-width:900px){.nav-links{display:flex}}
+
+  /* ---------- buttons ---------- */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:7px;
+    font-weight:700;font-size:15.5px;line-height:1.2;letter-spacing:-.01em;
+    border:1px solid transparent;border-radius:14px;cursor:pointer;
+    padding:0 20px;min-height:52px;white-space:nowrap;
+    transition:background-color .15s ease, box-shadow .15s ease, border-color .15s ease, color .15s ease, transform .1s ease;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{
+    background:var(--blue);color:#fff;
+    box-shadow:0 6px 16px -8px rgba(49,130,246,.55);
+  }
+  .btn-primary:hover{background:var(--blue-hover);box-shadow:0 8px 20px -8px rgba(27,100,218,.6)}
+  .btn-outline{background:var(--bg-grey);color:var(--ink-2);border-color:transparent}
+  .btn-outline:hover{background:#E9ECEF;color:var(--ink)}
+  .btn-lg{min-height:56px;font-size:16.5px;padding:0 26px;border-radius:16px}
+  .btn-block{width:100%}
+  .btn-header{
+    min-height:40px;padding:0 16px;font-size:14px;border-radius:999px;
+    font-weight:700;letter-spacing:-.02em;
+  }
+  @media (max-width:520px){.btn-header{min-height:38px;padding:0 14px;font-size:13.5px}}
+  .btn .arw{flex:0 0 auto;transition:transform .15s ease}
+  .btn:hover .arw{transform:translateX(2px)}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;overflow:hidden;
+    background:
+      radial-gradient(760px 420px at 88% -14%, var(--blue-tint) 0%, rgba(232,243,255,0) 62%),
+      radial-gradient(620px 360px at -6% 8%, #F5F9FF 0%, rgba(245,249,255,0) 68%),
+      #FFFFFF;
+    padding:56px 0 8px;
+  }
+  @media (min-width:900px){.hero{padding:88px 0 24px}}
+  .hero-grid{display:grid;gap:40px;align-items:center}
+  @media (min-width:900px){.hero-grid{grid-template-columns:1.04fr 1fr;gap:64px}}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:7px;
+    font-size:13px;font-weight:700;letter-spacing:-.01em;color:var(--blue-hover);
+    background:#fff;border:1px solid var(--blue-tint);
+    border-radius:999px;padding:7px 13px;
+  }
+  .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 3px rgba(49,130,246,.14)}
+  .hero h1{
+    margin-top:20px;
+    font-size:clamp(32px,5.6vw,54px);
+    line-height:1.22;letter-spacing:-.035em;font-weight:800;color:var(--ink);
+  }
+  .hero h1 .hl{
+    white-space:nowrap;color:var(--blue);
+    background-image:linear-gradient(180deg, rgba(49,130,246,0) 66%, var(--blue-tint) 66%);
+    background-repeat:no-repeat;
+  }
+  .hero .lede{margin-top:18px;font-size:clamp(15px,2.4vw,17.5px);line-height:1.72;color:var(--ink-2);max-width:33em}
+  .hero .lede b{color:var(--ink);font-weight:700}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+  @media (max-width:430px){
+    .hero-cta{flex-direction:column;align-items:stretch}
+    .hero-cta .btn{width:100%}
+  }
+  .facts{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:24px}
+  .facts li{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600;color:var(--ink-2)}
+  .facts li svg{flex:0 0 auto;color:var(--blue)}
+
+  /* ---------- AI 1차 상담 진입 카드 ---------- */
+  .ai-entry{
+    display:flex;align-items:center;gap:11px;margin-top:12px;
+    background:#fff;border:1px solid var(--line);border-radius:16px;
+    padding:12px 14px;
+    box-shadow:0 1px 2px rgba(25,31,40,.03);
+    transition:border-color .15s ease, box-shadow .15s ease;
+  }
+  .ai-entry:hover{border-color:#BFD6F7;box-shadow:0 10px 24px -20px rgba(49,130,246,.75)}
+  .ai-entry .ai-ico{
+    width:34px;height:34px;flex:0 0 auto;border-radius:11px;
+    background:var(--blue-tint);display:grid;place-items:center;font-size:17px;
+  }
+  .ai-entry .ai-txt{display:flex;flex-direction:column;gap:1px;min-width:0}
+  .ai-entry .ai-txt b{font-size:14px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+  .ai-entry .ai-txt span{font-size:12.5px;font-weight:500;color:var(--ink-2);line-height:1.45}
+  .ai-entry .arw{flex:0 0 auto;color:var(--blue);margin-left:auto}
+
+  .hero-visual{position:relative}
+  .hero-figure{
+    position:relative;border-radius:var(--radius-lg);overflow:hidden;
+    background:var(--bg-grey);
+    box-shadow:0 24px 60px -36px rgba(25,31,40,.42), 0 2px 10px -4px rgba(25,31,40,.08);
+  }
+  .hero-figure img{width:100%;height:100%;object-fit:cover;aspect-ratio:3/2}
+  .hero-card{
+    position:absolute;left:14px;bottom:14px;right:14px;
+    display:flex;flex-wrap:wrap;gap:6px;align-items:center;
+    background:rgba(255,255,255,.94);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    border-radius:16px;padding:11px 13px;
+    box-shadow:0 8px 24px -14px rgba(25,31,40,.35);
+  }
+  .hero-card .lab{font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:-.01em;margin-right:2px}
+  .hero-card .chip{
+    font-size:12px;font-weight:650;color:var(--blue-hover);
+    background:var(--blue-tint);border-radius:999px;padding:5px 10px;
+  }
+  @media (max-width:520px){
+    .hero-card{left:10px;right:10px;bottom:10px;padding:9px 10px}
+    .hero-card .lab{display:none}
+    .hero-card .chip{font-size:11px;padding:4px 9px}
+  }
+
+  /* ---------- item strip ---------- */
+  .strip{background:var(--bg-grey);border:0}
+  .strip ul{display:grid;grid-template-columns:1fr 1fr;gap:1px}
+  @media (min-width:760px){.strip ul{grid-template-columns:repeat(4,1fr)}}
+  .strip li{
+    display:flex;align-items:center;gap:9px;justify-content:center;
+    padding:16px 8px;font-size:13.5px;font-weight:650;color:var(--ink-2);
+    background:var(--bg-grey);
+  }
+  .strip li svg{color:var(--blue);flex:0 0 auto}
+
+  /* ---------- sections ---------- */
+  .section{padding:64px 0}
+  @media (min-width:768px){.section{padding:96px 0}}
+  .section-soft{background:var(--bg-soft)}
+  .sec-head{max-width:660px}
+  .kicker{
+    display:inline-block;font-size:13px;font-weight:800;letter-spacing:.01em;color:var(--blue);
+  }
+  .sec-head h2{
+    margin-top:10px;font-size:clamp(23px,3.6vw,34px);
+    line-height:1.34;letter-spacing:-.032em;font-weight:800;color:var(--ink);
+  }
+  .sec-head .sub{margin-top:12px;font-size:15.5px;line-height:1.7;color:var(--ink-2)}
+  .sec-head .sub b{color:var(--ink)}
+
+  /* ---------- situation cards ---------- */
+  .cards{display:grid;gap:12px;margin-top:36px}
+  @media (min-width:640px){.cards{grid-template-columns:1fr 1fr}}
+  @media (min-width:1020px){.cards{grid-template-columns:repeat(4,1fr)}}
+  .card{
+    background:#fff;border-radius:var(--radius);
+    padding:26px 24px 24px;
+    box-shadow:var(--shadow-card);
+    transition:transform .16s ease, box-shadow .16s ease;
+  }
+  .card:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(25,31,40,.03), 0 18px 40px -22px rgba(25,31,40,.24)}
+  .card .ico{
+    width:46px;height:46px;border-radius:14px;display:grid;place-items:center;
+    background:var(--blue-tint);color:var(--blue);margin-bottom:18px;
+  }
+  .card h3{font-size:17px;font-weight:700;letter-spacing:-.025em;color:var(--ink)}
+  .card p{margin-top:8px;font-size:14px;line-height:1.68;color:var(--muted)}
+
+  /* ---------- two paths : 내 기기 팔기 / 렌탈 넘기기 ---------- */
+  .paths{display:grid;gap:12px;margin-top:36px}
+  @media (min-width:860px){.paths{grid-template-columns:1fr 1fr}}
+  .path{
+    display:flex;flex-direction:column;
+    background:#fff;border-radius:var(--radius-lg);padding:28px 26px;
+    box-shadow:var(--shadow-card);
+    transition:transform .16s ease, box-shadow .16s ease;
+  }
+  .path:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(25,31,40,.03), 0 18px 40px -22px rgba(25,31,40,.24)}
+  .path .who{
+    display:inline-flex;align-items:center;gap:7px;align-self:flex-start;
+    font-size:12px;font-weight:800;letter-spacing:-.01em;color:var(--blue-hover);
+    background:var(--blue-tint);border-radius:999px;padding:5px 11px 5px 6px;
+  }
+  .path .who .n{
+    display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;
+    background:var(--blue);color:#fff;font-size:10.5px;font-weight:800;
+  }
+  .path h3{
+    margin-top:14px;font-size:clamp(20px,2.7vw,24px);line-height:1.35;
+    font-weight:800;letter-spacing:-.032em;color:var(--ink);
+  }
+  .path h3 em{font-style:normal;color:var(--blue)}
+  .path .desc{margin-top:10px;font-size:14.5px;line-height:1.72;color:var(--ink-2)}
+  .path ul{margin-top:16px;display:grid;gap:8px}
+  .path li{position:relative;padding-left:24px;font-size:13.5px;line-height:1.62;color:var(--ink-2)}
+  .path li::before{
+    content:"";position:absolute;left:3px;top:7px;width:11px;height:6px;
+    border-left:2px solid var(--blue);border-bottom:2px solid var(--blue);
+    transform:rotate(-45deg);
+  }
+  .path .foot{margin-top:auto;padding-top:20px;font-size:13px;font-weight:700;line-height:1.6;color:var(--ink)}
+  .path-rest{
+    display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;
+    margin-top:12px;background:#fff;border-radius:var(--radius);padding:20px 24px;
+    box-shadow:var(--shadow-card);
+  }
+  .path-rest b{display:block;font-size:15.5px;font-weight:800;letter-spacing:-.025em;color:var(--ink)}
+  .path-rest span{display:block;margin-top:4px;font-size:13.5px;line-height:1.6;color:var(--muted)}
+  @media (max-width:520px){.path{padding:24px 20px}.path-rest{padding:18px 20px}.path-rest .btn{width:100%}}
+
+  /* ---------- compare table ---------- */
+  .table-wrap{margin-top:36px;background:#fff;border-radius:var(--radius);box-shadow:var(--shadow-card);overflow:hidden}
+  table.compare{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+  table.compare caption{
+    text-align:left;padding:20px 22px 0;font-size:13px;color:var(--muted);
+  }
+  table.compare thead th{
+    text-align:left;font-size:12.5px;font-weight:700;letter-spacing:-.01em;color:var(--muted);
+    padding:16px 20px;background:#fff;border-bottom:1px solid var(--line);
+    white-space:nowrap;
+  }
+  table.compare thead th:first-child{color:var(--ink-2)}
+  table.compare tbody th,table.compare tbody td{
+    padding:18px 20px;border-bottom:1px solid var(--line-soft);vertical-align:middle;text-align:left;font-weight:500;
+  }
+  table.compare tbody tr:last-child th,table.compare tbody tr:last-child td{border-bottom:0}
+  table.compare tbody tr:hover{background:var(--bg-soft)}
+  .item-name{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;color:var(--ink);letter-spacing:-.02em}
+  .item-name .mini{
+    width:32px;height:32px;border-radius:10px;display:grid;place-items:center;flex:0 0 auto;
+    background:var(--blue-tint);color:var(--blue);
+  }
+  .cell{font-size:13.5px;color:var(--ink-2);line-height:1.5}
+  .cell.ok{color:var(--ok);font-weight:700}
+  .cell.cond{color:var(--ink-2);font-weight:600}
+  .cell em{font-style:normal;display:block;font-size:12px;color:var(--muted);margin-top:3px;font-weight:500}
+  .table-note{margin-top:16px;font-size:12.5px;line-height:1.7;color:var(--muted);display:flex;gap:8px;align-items:flex-start}
+  .table-note svg{flex:0 0 auto;margin-top:3px;color:var(--muted)}
+  .table-note b{color:var(--ink-2);font-weight:700}
+
+  @media (max-width:760px){
+    .table-wrap{background:transparent;box-shadow:none;overflow:visible}
+    table.compare{display:block;font-size:14px}
+    table.compare caption{padding:0 0 12px}
+    table.compare thead{display:none}
+    table.compare tbody{display:grid;gap:10px}
+    table.compare tbody tr{
+      display:block;background:#fff;border-radius:18px;
+      padding:18px 18px 10px;box-shadow:var(--shadow-card);
+    }
+    table.compare tbody tr:hover{background:#fff}
+    table.compare tbody th{display:block;border:0;padding:0 0 12px}
+    table.compare tbody td{
+      display:flex;justify-content:space-between;align-items:flex-start;gap:14px;
+      border:0;border-top:1px solid var(--line-soft);padding:10px 0;
+    }
+    table.compare tbody td::before{
+      content:attr(data-label);flex:0 0 auto;font-size:12.5px;font-weight:600;color:var(--muted);
+    }
+    .cell{text-align:right}
+    .cell em{text-align:right}
+  }
+
+  /* ---------- steps ---------- */
+  .steps{display:grid;gap:12px;margin-top:36px;counter-reset:st}
+  @media (min-width:760px){.steps{grid-template-columns:repeat(4,1fr);gap:12px}}
+  .step{
+    position:relative;background:#fff;border-radius:var(--radius);
+    padding:26px 22px;box-shadow:var(--shadow-card);
+  }
+  .step .no{
+    counter-increment:st;
+    display:inline-grid;place-items:center;width:34px;height:34px;border-radius:11px;
+    background:var(--blue-tint);color:var(--blue);
+    font-size:14px;font-weight:800;margin-bottom:16px;
+  }
+  .step .no::before{content:counter(st)}
+  .step h3{font-size:16px;font-weight:700;letter-spacing:-.025em}
+  .step p{margin-top:7px;font-size:13.5px;line-height:1.68;color:var(--muted)}
+  .step .tag{
+    display:inline-block;margin-top:14px;font-size:11.5px;font-weight:700;
+    color:var(--blue-hover);background:var(--blue-tint);
+    border-radius:999px;padding:4px 10px;
+  }
+
+  /* ---------- honest ---------- */
+  .honest{
+    background:#fff;border-radius:var(--radius-lg);
+    box-shadow:var(--shadow-card);padding:8px 26px 26px;margin-top:32px;
+  }
+  @media (min-width:768px){.honest{padding:10px 36px 30px}}
+  .honest li{
+    display:grid;grid-template-columns:24px 1fr;gap:14px;align-items:start;
+    padding:20px 0;border-bottom:1px solid var(--line-soft);font-size:14.5px;line-height:1.72;color:var(--ink-2);
+  }
+  .honest li:last-child{border-bottom:0;padding-bottom:6px}
+  .honest li svg{flex:0 0 auto;margin-top:4px;color:var(--blue)}
+  .honest li b{display:block;color:var(--ink);font-weight:700;margin-bottom:3px}
+
+  /* ---------- form ---------- */
+  .form-shell{max-width:760px;margin:36px auto 0}
+  .form-card{
+    background:#fff;border-radius:var(--radius-lg);
+    padding:28px 22px;box-shadow:0 2px 6px rgba(25,31,40,.03), 0 24px 60px -40px rgba(25,31,40,.3);
+  }
+  @media (min-width:600px){.form-card{padding:38px 38px 34px}}
+  .form-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:4px}
+  .form-top .pill{
+    font-size:11.5px;font-weight:750;color:var(--blue-hover);white-space:nowrap;
+    background:var(--blue-tint);border-radius:999px;padding:5px 11px;
+  }
+  .form-top .time{font-size:12.5px;font-weight:600;color:var(--muted)}
+  .q{padding:26px 0;border-top:1px solid var(--line-soft)}
+  .q:first-of-type{border-top:0;padding-top:20px}
+  .q:last-of-type{padding-bottom:0}
+  fieldset{border:0;margin:0;padding:0;min-width:0}
+  .q legend{
+    display:flex;float:left;width:100%;align-items:flex-start;gap:10px;padding:0;margin-bottom:16px;
+    font-size:16.5px;font-weight:700;letter-spacing:-.025em;color:var(--ink);
+  }
+  .q legend .qn{
+    flex:0 0 auto;width:24px;height:24px;border-radius:8px;display:grid;place-items:center;
+    background:var(--blue);color:#fff;
+    font-size:12px;font-weight:800;margin-top:1px;
+  }
+  .q legend + *{clear:both}
+  .q legend small{display:block;font-size:13px;font-weight:500;color:var(--muted);margin-top:4px;letter-spacing:-.01em}
+  .field + .field{margin-top:16px}
+  label.lbl{display:block;font-size:13px;font-weight:600;color:var(--ink-2);margin-bottom:8px;letter-spacing:-.01em}
+  @media (min-width:560px){.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field-grid .field + .field{margin-top:0}}
+  input[type=text],input[type=email],input[type=tel],select,textarea{
+    width:100%;min-height:54px;padding:14px 16px;
+    font-family:inherit;font-size:16px;color:var(--ink);
+    background:var(--bg-grey);border:1px solid transparent;border-radius:var(--radius-sm);
+    transition:border-color .15s ease, box-shadow .15s ease, background-color .15s ease;
+  }
+  input::placeholder{color:var(--muted)}
+  input:focus,select:focus,textarea:focus{
+    outline:none;background:#fff;border-color:var(--blue);
+    box-shadow:0 0 0 3px rgba(49,130,246,.16);
+  }
+  select{
+    appearance:none;-webkit-appearance:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M4 6.5L8 10.5L12 6.5' stroke='%238B95A1' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 16px center;padding-right:42px;
+  }
+
+  .opts{display:grid;gap:8px}
+  @media (min-width:560px){.opts.two{grid-template-columns:1fr 1fr}}
+  @media (min-width:560px){.opts.three{grid-template-columns:repeat(3,1fr)}}
+  .opt{
+    display:flex;align-items:center;gap:11px;
+    padding:14px 16px;border:1.5px solid transparent;border-radius:var(--radius-sm);
+    background:var(--bg-grey);cursor:pointer;font-size:15px;font-weight:600;color:var(--ink-2);
+    transition:border-color .15s ease, background-color .15s ease, color .15s ease, box-shadow .15s ease;
+    -webkit-tap-highlight-color:transparent;
+    min-height:54px;letter-spacing:-.01em;
+  }
+  .opt:hover{background:#E9ECEF}
+  .opt input{
+    appearance:none;-webkit-appearance:none;margin:0;flex:0 0 auto;width:20px;height:20px;
+    border:1.5px solid #C9CED6;background:#fff;border-radius:7px;
+    display:grid;place-items:center;transition:background-color .15s, border-color .15s;
+  }
+  .opt input[type=radio]{border-radius:50%}
+  .opt input::after{
+    content:"";width:10px;height:6px;border-left:2px solid #fff;border-bottom:2px solid #fff;
+    transform:rotate(-45deg) translateY(-1px) scale(0);transition:transform .12s ease;
+  }
+  .opt input[type=radio]::after{
+    width:8px;height:8px;border:0;border-radius:50%;background:#fff;transform:scale(0);
+  }
+  .opt input:checked{background:var(--blue);border-color:var(--blue)}
+  .opt input:checked::after{transform:rotate(-45deg) translateY(-1px) scale(1)}
+  .opt input[type=radio]:checked::after{transform:scale(1)}
+  .opt:has(input:checked){
+    border-color:var(--blue);background:var(--blue-50);color:var(--blue-hover);
+    box-shadow:inset 0 0 0 1px rgba(49,130,246,.18);
+  }
+  .opt input:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(49,130,246,.28)}
+
+  .consent{
+    display:grid;grid-template-columns:20px 1fr;gap:12px;align-items:start;
+    background:var(--bg-grey);border:1.5px solid transparent;border-radius:var(--radius-sm);padding:16px 18px;
+    font-size:13px;color:var(--ink-2);line-height:1.62;cursor:pointer;
+    transition:border-color .15s ease, background-color .15s ease;
+  }
+  .consent:has(input:checked){border-color:var(--blue);background:var(--blue-50)}
+  .consent input{
+    appearance:none;-webkit-appearance:none;margin:2px 0 0;width:20px;height:20px;flex:0 0 auto;
+    border:1.5px solid #C9CED6;background:#fff;border-radius:7px;display:grid;place-items:center;
+    transition:background-color .15s, border-color .15s;
+  }
+  .consent input::after{
+    content:"";width:11px;height:6px;border-left:2px solid #fff;border-bottom:2px solid #fff;
+    transform:rotate(-45deg) translateY(-1px) scale(0);transition:transform .12s ease;
+  }
+  .consent input:checked{background:var(--blue);border-color:var(--blue)}
+  .consent input:checked::after{transform:rotate(-45deg) translateY(-1px) scale(1)}
+  .consent b{color:var(--ink);font-weight:700}
+  .consent .fine{display:block;margin-top:6px;color:var(--muted);font-size:11.5px;line-height:1.62}
+  .consent a{color:var(--blue);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+
+  .err{margin-top:8px;font-size:12.5px;font-weight:700;color:var(--danger);display:none}
+  .err.show{display:block}
+  .invalid{border-color:var(--danger) !important;background:#FFF7F8 !important}
+
+  .submit-area{margin-top:28px}
+  .submit-note{margin-top:14px;text-align:center;font-size:12.5px;line-height:1.65;color:var(--muted)}
+  .preopen-note{
+    display:flex;gap:10px;align-items:flex-start;
+    margin-top:22px;padding:15px 16px;border-radius:var(--radius-sm);
+    background:var(--bg-grey);
+    font-size:12.5px;line-height:1.65;color:var(--ink-2);
+  }
+  .preopen-note svg{flex:0 0 auto;margin-top:2px;color:var(--muted)}
+  .preopen-note b{color:var(--ink);font-weight:700}
+
+  /* ---------- faq ---------- */
+  .faq{max-width:820px;margin:36px auto 0;display:grid;gap:8px}
+  details{
+    background:var(--bg-grey);border-radius:var(--radius-md);overflow:hidden;
+    transition:box-shadow .15s ease, background-color .15s ease;
+  }
+  details:hover{background:#E9ECEF}
+  details[open]{background:#fff;box-shadow:var(--shadow-card)}
+  summary{
+    cursor:pointer;list-style:none;padding:19px 22px;
+    font-size:15.5px;font-weight:700;letter-spacing:-.02em;color:var(--ink);
+    display:flex;align-items:center;justify-content:space-between;gap:14px;
+  }
+  summary::-webkit-details-marker{display:none}
+  summary .pm{
+    flex:0 0 auto;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;
+    background:#fff;color:var(--ink-2);font-size:0;font-weight:700;line-height:1;
+    transition:background-color .15s ease, color .15s ease, transform .15s ease;
+  }
+  summary .pm::before{content:"+";font-size:15px;line-height:1}
+  details[open] summary .pm::before{content:"−"}
+  details[open] summary .pm{background:var(--blue);color:#fff}
+  details .a{padding:0 22px 22px;font-size:14.5px;line-height:1.78;color:var(--ink-2)}
+  details .a::before{content:"";display:block;height:1px;background:var(--line-soft);margin:0 -22px 16px}
+  details .a p + p{margin-top:10px}
+  details .a a{color:var(--blue);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+
+  /* ---------- cta band ---------- */
+  .cta-band{
+    background:var(--blue);
+    color:#fff;padding:64px 0;
+  }
+  @media (min-width:768px){.cta-band{padding:88px 0}}
+  .cta-inner{display:grid;gap:26px;align-items:center;text-align:center}
+  @media (min-width:820px){.cta-inner{grid-template-columns:1fr auto;text-align:left;gap:40px}}
+  .cta-band h2{font-size:clamp(23px,3.4vw,32px);line-height:1.34;letter-spacing:-.032em;font-weight:800}
+  .cta-band p{margin-top:10px;font-size:15px;line-height:1.7;color:rgba(255,255,255,.86)}
+  .cta-band .btn{background:#fff;color:var(--blue);border-radius:16px;box-shadow:0 10px 26px -14px rgba(0,0,0,.4)}
+  .cta-band .btn:hover{background:var(--blue-50);color:var(--blue-hover)}
+  .cta-inner .btn-wrap{display:flex;justify-content:center}
+  @media (min-width:820px){.cta-inner .btn-wrap{justify-content:flex-end}}
+
+  /* ---------- footer ---------- */
+  .site-footer{background:var(--bg-soft);padding:48px 0 44px}
+  .foot-top{display:grid;gap:22px}
+  @media (min-width:820px){.foot-top{grid-template-columns:1.4fr 1fr;gap:40px}}
+  .foot-brand{display:flex;align-items:center;gap:9px;margin-bottom:12px}
+  .foot-brand .brand-name{font-size:16.5px}
+  .foot-desc{font-size:13.5px;line-height:1.75;color:var(--muted);max-width:38em}
+  .foot-links{display:flex;flex-direction:column;gap:10px;font-size:13.5px}
+  @media (min-width:820px){.foot-links{align-items:flex-start}}
+  .foot-links a{color:var(--ink-2);font-weight:600;transition:color .15s ease}
+  .foot-links a:hover{color:var(--blue)}
+  .foot-note{
+    margin-top:28px;padding-top:22px;border-top:1px solid var(--line);
+    font-size:11.5px;line-height:1.75;color:var(--muted);
+  }
+  .foot-note p + p{margin-top:6px}
+  .copyright{margin-top:16px;font-size:12px;color:var(--muted)}
+
+  /* ---------- mobile fixed bottom cta ---------- */
+  .mobile-cta{
+    position:fixed;left:0;right:0;bottom:0;z-index:45;display:none;
+    padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+    background:rgba(255,255,255,.94);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-top:1px solid var(--line);
+    transform:translateY(130%);transition:transform .26s ease;
+  }
+  .mobile-cta.show{transform:none}
+  .mobile-cta .btn{
+    width:100%;min-height:52px;border-radius:14px;font-size:15.5px;white-space:nowrap;
+    box-shadow:0 6px 18px -10px rgba(49,130,246,.6);
+  }
+  @media (max-width:759px){.mobile-cta{display:block}}
+  @media (max-width:759px){body{padding-bottom:0}}
+
+  /* ---------- modal ---------- */
+  .modal[hidden]{display:none}
+  .modal{
+    position:fixed;inset:0;z-index:80;display:grid;place-items:end center;
+    background:rgba(25,31,40,.52);padding:0;
+    backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
+  }
+  @media (min-width:600px){.modal{place-items:center;padding:24px}}
+  .sheet{
+    width:100%;max-width:520px;max-height:90vh;overflow:auto;
+    background:#fff;border-radius:var(--radius-lg) var(--radius-lg) 0 0;
+    padding:28px 22px calc(22px + env(safe-area-inset-bottom));
+    animation:up .22s ease-out;
+  }
+  @media (min-width:600px){.sheet{border-radius:var(--radius-lg);padding:30px}}
+  @keyframes up{from{transform:translateY(24px);opacity:.6}to{transform:none;opacity:1}}
+  @media (prefers-reduced-motion:reduce){.sheet{animation:none}}
+  .sheet h3{font-size:20px;font-weight:800;letter-spacing:-.03em}
+  .sheet .sub{margin-top:9px;font-size:13.5px;line-height:1.65;color:var(--muted)}
+  .sheet .sub b{color:var(--ink-2);font-weight:700}
+  .summary{
+    margin:20px 0 0;padding:18px;border-radius:var(--radius-sm);
+    background:var(--bg-grey);
+    font-size:13.5px;line-height:1.9;white-space:pre-wrap;word-break:break-word;
+    font-family:var(--font);color:var(--ink-2);font-variant-numeric:tabular-nums;
+  }
+  .sheet .draft{
+    margin-top:14px;font-size:12.5px;line-height:1.65;color:var(--warn);
+    background:var(--warn-bg);border-radius:var(--radius-sm);padding:13px 15px;
+  }
+  .sheet-actions{display:grid;gap:8px;margin-top:22px}
+  .btn-sm{min-height:52px;font-size:15px;border-radius:14px;padding:0 16px}
+  .toast{
+    position:fixed;left:50%;bottom:26px;transform:translate(-50%,14px);
+    background:var(--ink);color:#fff;font-size:13px;font-weight:650;
+    padding:12px 18px;border-radius:999px;opacity:0;pointer-events:none;
+    transition:opacity .18s ease, transform .18s ease;z-index:90;white-space:nowrap;
+    box-shadow:0 8px 24px -10px rgba(25,31,40,.5);
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  @media (max-width:759px){.toast{bottom:88px}}
+
+  .skip{position:absolute;left:-9999px}
+  .skip:focus{left:12px;top:12px;z-index:100;background:#fff;padding:10px 14px;border-radius:10px;border:1px solid var(--line)}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#quote">견적 요청으로 바로 가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="매장비움 홈">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <defs>
+          <linearGradient id="lgBrand" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#3182F6"/><stop offset="1" stop-color="#1B64DA"/>
+          </linearGradient>
+        </defs>
+        <rect width="32" height="32" rx="9" fill="url(#lgBrand)"/>
+        <path d="M10.5 17.5v5.2h11v-5.2" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <path d="M16 19V9" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"/>
+        <path d="M12.4 12.4 16 8.8l3.6 3.6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      </svg>
+      <span class="brand-name">매장비움</span>
+    </a>
+    <nav class="nav-links" aria-label="주요 메뉴">
+      <a href="#paths">팔기·넘기기</a>
+      <a href="#items">품목별 안내</a>
+      <a href="#flow">진행 순서</a>
+      <a href="#faq">자주 묻는 질문</a>
+    </nav>
+    <a class="btn btn-primary btn-header" href="#quote">무료로 확인</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="dot" aria-hidden="true"></span>내 설비 제값 받고 팔기 · 위약금 없이 렌탈 넘기기</span>
+
+        <h1>버리지 말고<br><span class="hl">내 기기 팔고</span><br>렌탈 넘기세요</h1>
+
+        <p class="lede">
+          서빙로봇, 테이블오더, 키오스크, 주방기기.
+          <b>내가 산 기기는 제값 받고 팔고</b>, <b>렌탈 약정이 남은 기기는 넘겨받을 매장만 있으면 위약금 없이 넘길 수 있습니다.</b>
+          어디에도 안 맞는 것만 철거로 정리합니다.
+        </p>
+
+        <div class="hero-cta">
+          <a class="btn btn-primary btn-lg" href="#quote">
+            무료로 확인하기
+            <svg class="arw" width="17" height="17" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8h9M8.5 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn btn-outline btn-lg" href="#paths">팔기·넘기기 방법</a>
+        </div>
+
+        <a class="ai-entry" href="consult.html">
+          <span class="ai-ico" aria-hidden="true">🤖</span>
+          <span class="ai-txt">
+            <b>AI 무료 1차 상담</b>
+            <span>몇 가지만 고르면 1차 진단이 바로 나옵니다</span>
+          </span>
+          <svg class="arw" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8h9M8.5 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+
+        <ul class="facts">
+          <li>
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.8 8.4l3.1 3.1L13.2 4.6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            5가지만 적으면 1분
+          </li>
+          <li>
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.8 8.4l3.1 3.1L13.2 4.6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            영업일 24시간 안에 연락
+          </li>
+          <li>
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.8 8.4l3.1 3.1L13.2 4.6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            상담·견적 무료
+          </li>
+        </ul>
+      </div>
+
+      <div class="hero-visual">
+        <figure class="hero-figure">
+          <img src="assets/hero-1200.jpg"
+               srcset="assets/hero-1200.jpg 1200w, assets/hero.jpg 1536w"
+               sizes="(min-width: 900px) 520px, 100vw"
+               width="1536" height="1024" fetchpriority="high"
+               alt="서빙로봇과 테이블오더, 키오스크, 주방기기가 정돈된 매장 내부">
+          <figcaption class="hero-card">
+            <span class="lab">이런 기기 팔고 넘깁니다</span>
+            <span class="chip">서빙로봇</span>
+            <span class="chip">테이블오더</span>
+            <span class="chip">키오스크</span>
+            <span class="chip">주방기기</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ITEM STRIP ================= -->
+  <div class="strip" aria-label="취급 품목 요약">
+    <div class="wrap">
+      <ul>
+        <li>
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="4.5" y="3.2" width="11" height="13.6" rx="3" stroke="currentColor" stroke-width="1.5"/><circle cx="8.3" cy="8" r="1" fill="currentColor"/><circle cx="11.7" cy="8" r="1" fill="currentColor"/><path d="M7.5 13h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          서빙로봇
+        </li>
+        <li>
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="3" y="3.5" width="14" height="10" rx="1.8" stroke="currentColor" stroke-width="1.5"/><path d="M6 9.5h4.5M6 7h2.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M9 13.5V17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          테이블오더
+        </li>
+        <li>
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="4.5" y="2.5" width="11" height="15" rx="2.2" stroke="currentColor" stroke-width="1.5"/><path d="M7.5 6h5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M7.5 9.5h5M7.5 12.5h3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+          키오스크
+        </li>
+        <li>
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="3" y="4" width="14" height="12" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M6.5 4V2.8M13.5 4V2.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="10" cy="10" r="2.2" stroke="currentColor" stroke-width="1.4"/></svg>
+          주방기기
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ================= TWO PATHS (내 기기 팔기 / 렌탈 넘기기) ================= -->
+  <section class="section" id="paths" aria-labelledby="paths-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">팔기 · 넘기기</span>
+        <h2 id="paths-h">내 기기면 팔고, 렌탈이면 넘기세요</h2>
+        <p class="sub">기기가 <b>내 것인지 렌탈인지</b>에 따라 돈이 나가는 쪽과 들어오는 쪽이 갈립니다. 남은 것만 철거로 넘깁니다.</p>
+      </div>
+
+      <div class="paths">
+        <article class="path">
+          <span class="who"><span class="n" aria-hidden="true">1</span>내 소유 기기</span>
+          <h3>내 기기 팔기<em> · 현금화</em></h3>
+          <p class="desc">약정이 끝났거나 완납한 기기입니다. 버리면 폐기물 처리비가 나가지만, 중고로 팔면 오히려 돈이 들어옵니다. 기종과 연식만 알려주시면 어디에 얼마에 팔 수 있는지 먼저 확인해 드립니다.</p>
+          <ul>
+            <li>서빙로봇 · 테이블오더 · 키오스크 · 주방기기</li>
+            <li>기종·연식·상태 보고 팔릴 값 확인</li>
+            <li>여러 거래처에 알아봐 더 나은 조건으로</li>
+          </ul>
+          <p class="foot">팔리면 현금, 안 팔리면 철거로 넘깁니다.</p>
+        </article>
+
+        <article class="path">
+          <span class="who"><span class="n" aria-hidden="true">2</span>렌탈 약정 기기</span>
+          <h3>렌탈 넘기기<em> · 위약금 없이</em></h3>
+          <p class="desc">약정이 남았는데 폐업·이전해야 하는 기기입니다. 그냥 해지하면 위약금에 철거비까지 붙습니다. 새로 여는 사장님께 명의를 넘기면 그 돈을 아낄 수 있습니다.</p>
+          <ul>
+            <li>해지 위약금과 넘기는 비용, 금액으로 비교</li>
+            <li>넘길 사장님 매칭부터 확인</li>
+            <li>렌탈사 심사·승인 절차까지 안내</li>
+          </ul>
+          <p class="foot">승인 없이 옮기면 계약 위반입니다. 순서를 지켜 진행합니다.</p>
+        </article>
+      </div>
+
+      <div class="path-rest">
+        <div>
+          <b>3 · 남은 것만 철거 연결</b>
+          <span>팔리지도, 넘어가지도 않는 기기는 철거·수거로 깔끔하게 정리합니다.</span>
+        </div>
+        <a class="btn btn-outline btn-sm" href="#quote">무료로 확인하기</a>
+      </div>
+
+      <p class="table-note">
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.6" stroke="currentColor" stroke-width="1.4"/><path d="M8 4.9v.1M8 7.1v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <span>팔리는 값과 넘길 수 있는지는 <b>기종·연식·계약 상태</b>에 따라 다릅니다. 안 되는 건 접수하실 때 처음부터 말씀드립니다.</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= SITUATIONS ================= -->
+  <section class="section section-soft" id="situations" aria-labelledby="situations-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">이런 경우</span>
+        <h2 id="situations-h">이런 상황이면, 버리기 전에 팔기·넘기기부터</h2>
+        <p class="sub">버리는 순서만 바뀌어도 나가는 돈이 달라집니다. 어느 쪽인지 보시고 5가지만 적어 주세요.</p>
+      </div>
+
+      <div class="cards">
+        <article class="card">
+          <span class="ico" aria-hidden="true">
+            <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.4 8.1 12 3.4l8.6 4.7v7.8L12 20.6 3.4 15.9z"/><path d="M3.4 8.1 12 12.8l8.6-4.7M12 12.8v7.8"/></svg>
+          </span>
+          <h3>내가 산 기기가 남았습니다</h3>
+          <p>버리기 아깝지만 갖고 갈 데도 없습니다. 기종·연식만 알려주시면 어디에 얼마에 팔 수 있는지부터 확인해 드립니다.</p>
+        </article>
+
+        <article class="card">
+          <span class="ico" aria-hidden="true">
+            <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.2h7.2L19 7.9V20.8H7z"/><path d="M14 3.4v4.6h4.6"/><path d="M9.8 14.2l2.1 2.1 3.9-4"/></svg>
+          </span>
+          <h3>렌탈 약정이 남았습니다</h3>
+          <p>그냥 해지하면 위약금에 철거비까지 붙습니다. 넘겨받을 사장님이 있으면 명의를 넘겨 그 돈을 아낄 수 있습니다. 넘길 곳이 있는지부터 확인합니다.</p>
+        </article>
+
+        <article class="card">
+          <span class="ico" aria-hidden="true">
+            <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 9.6 4.8 4h14.4l1.6 5.6"/><path d="M4.4 9.6V20h15.2V9.6"/><path d="M3 9.6h18"/><path d="M9.6 20v-5.4h4.8V20"/></svg>
+          </span>
+          <h3>폐업 날짜가 다가옵니다</h3>
+          <p>버리기 전에 순서가 있습니다. 내 기기 팔기 → 렌탈 넘기기 → 남은 것만 철거. 이 순서로 하면 나가는 돈이 줄어듭니다.</p>
+        </article>
+
+        <article class="card">
+          <span class="ico" aria-hidden="true">
+            <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.2" y="3.2" width="7.4" height="7.4" rx="1.4"/><rect x="13.4" y="3.2" width="7.4" height="7.4" rx="1.4"/><rect x="3.2" y="13.4" width="7.4" height="7.4" rx="1.4"/><rect x="13.4" y="13.4" width="7.4" height="7.4" rx="1.4"/></svg>
+          </span>
+          <h3>여러 품목이 한꺼번에</h3>
+          <p>로봇, 오더, 키오스크, 주방기기가 뒤섞여 있어도 한 번에 접수하시면 품목별로 나눠서 팔고 넘기는 것까지 도와드립니다.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ITEMS TABLE ================= -->
+  <section class="section" id="items" aria-labelledby="items-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">품목별 안내</span>
+        <h2 id="items-h">품목마다 팔리는 값도, 넘기는 조건도 다릅니다</h2>
+        <p class="sub">같은 기기라도 산 것인지 렌탈인지, 연식이 몇 년인지에 따라 팔리는 값과 넘길 수 있는지가 갈립니다. 접수해 주시면 해당 품목만 콕 집어 알려드립니다.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="compare">
+          <caption class="sr-only">품목별 내 기기 팔기·렌탈 넘기기·이전 설치·철거 상담 가능 여부</caption>
+          <thead>
+            <tr>
+              <th scope="col">품목</th>
+              <th scope="col">내 기기 팔기</th>
+              <th scope="col">렌탈 넘기기</th>
+              <th scope="col">이전 설치</th>
+              <th scope="col">철거·수거</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">
+                <span class="item-name">
+                  <span class="mini" aria-hidden="true">
+                    <svg width="17" height="17" viewBox="0 0 20 20" fill="none"><rect x="4.5" y="3.2" width="11" height="13.6" rx="3" stroke="currentColor" stroke-width="1.5"/><circle cx="8.3" cy="8" r="1" fill="currentColor"/><circle cx="11.7" cy="8" r="1" fill="currentColor"/><path d="M7.5 13h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                  </span>
+                  서빙로봇
+                </span>
+              </th>
+              <td data-label="내 기기 팔기"><span class="cell cond">기종·연식에 따라<em>배터리 상태도 봐야 합니다</em></span></td>
+              <td data-label="렌탈 넘기기"><span class="cell ok">상담 가능</span></td>
+              <td data-label="이전 설치"><span class="cell ok">가능<em>렌탈 기기는 렌탈사 승인 필요</em></span></td>
+              <td data-label="철거·수거"><span class="cell ok">가능</span></td>
+            </tr>
+            <tr>
+              <th scope="row">
+                <span class="item-name">
+                  <span class="mini" aria-hidden="true">
+                    <svg width="17" height="17" viewBox="0 0 20 20" fill="none"><rect x="3" y="3.5" width="14" height="10" rx="1.8" stroke="currentColor" stroke-width="1.5"/><path d="M6 9.5h4.5M6 7h2.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M9 13.5V17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                  </span>
+                  테이블오더
+                </span>
+              </th>
+              <td data-label="내 기기 팔기"><span class="cell cond">기종·수량에 따라<em>태블릿만 따로도 상담됩니다</em></span></td>
+              <td data-label="렌탈 넘기기"><span class="cell ok">상담 가능</span></td>
+              <td data-label="이전 설치"><span class="cell ok">가능<em>렌탈 기기는 렌탈사 승인 필요</em></span></td>
+              <td data-label="철거·수거"><span class="cell ok">가능</span></td>
+            </tr>
+            <tr>
+              <th scope="row">
+                <span class="item-name">
+                  <span class="mini" aria-hidden="true">
+                    <svg width="17" height="17" viewBox="0 0 20 20" fill="none"><rect x="4.5" y="2.5" width="11" height="15" rx="2.2" stroke="currentColor" stroke-width="1.5"/><path d="M7.5 6h5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M7.5 9.5h5M7.5 12.5h3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+                  </span>
+                  키오스크
+                </span>
+              </th>
+              <td data-label="내 기기 팔기"><span class="cell cond">기종·연식에 따라<em>POS 연동 여부도 봐야 합니다</em></span></td>
+              <td data-label="렌탈 넘기기"><span class="cell cond">계약서에 따라</span></td>
+              <td data-label="이전 설치"><span class="cell ok">가능</span></td>
+              <td data-label="철거·수거"><span class="cell ok">가능</span></td>
+            </tr>
+            <tr>
+              <th scope="row">
+                <span class="item-name">
+                  <span class="mini" aria-hidden="true">
+                    <svg width="17" height="17" viewBox="0 0 20 20" fill="none"><rect x="3" y="4" width="14" height="12" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M6.5 4V2.8M13.5 4V2.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="10" cy="10" r="2.2" stroke="currentColor" stroke-width="1.4"/></svg>
+                  </span>
+                  주방기기
+                </span>
+              </th>
+              <td data-label="내 기기 팔기"><span class="cell cond">품목에 따라<em>냉장고·튀김기·조리대 등</em></span></td>
+              <td data-label="렌탈 넘기기"><span class="cell cond">렌탈사에 따라</span></td>
+              <td data-label="이전 설치"><span class="cell cond">품목에 따라 다름</span></td>
+              <td data-label="철거·수거"><span class="cell ok">가능</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="table-note">
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.6" stroke="currentColor" stroke-width="1.4"/><path d="M8 4.9v.1M8 7.1v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <span>표에 적힌 건 일반적인 기준입니다. 실제 가능 여부와 비용은 <b>기종·연식·계약 상태</b>를 확인한 뒤 하나씩 알려드립니다. 렌탈 기기는 렌탈사 승인 없이 마음대로 옮기면 계약 위반이 될 수 있습니다.</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= FLOW ================= -->
+  <section class="section section-soft" id="flow" aria-labelledby="flow-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">진행 순서</span>
+        <h2 id="flow-h">접수부터 처리까지, 네 단계면 끝납니다</h2>
+        <p class="sub">1단계는 1분이면 끝나고, 나머지는 안내를 받아 보고 정하시면 됩니다. 먼저 돈 내시는 단계는 없습니다.</p>
+      </div>
+
+      <ol class="steps">
+        <li class="step">
+          <span class="no" aria-hidden="true"></span>
+          <h3>5가지만 적기</h3>
+          <p>기기 종류와 산 건지 렌탈인지, 약정이 남았는지만 알려주세요. 사진은 연락이 닿은 뒤에 필요하면 요청드립니다.</p>
+          <span class="tag">무료</span>
+        </li>
+        <li class="step">
+          <span class="no" aria-hidden="true"></span>
+          <h3>예상 금액 확인</h3>
+          <p>영업일 24시간 안에 팔면 얼마인지, 넘길 수 있는지 정리해서 연락드립니다.</p>
+          <span class="tag">영업일 24시간</span>
+        </li>
+        <li class="step">
+          <span class="no" aria-hidden="true"></span>
+          <h3>금액 보고 결정</h3>
+          <p>해지하고 위약금 내는 것과 넘기는 것, 두 금액을 나란히 알려드립니다. 비교해 보시고 정하시면 됩니다.</p>
+          <span class="tag">금액 먼저 확정</span>
+        </li>
+        <li class="step">
+          <span class="no" aria-hidden="true"></span>
+          <h3>팔기·넘기기 진행</h3>
+          <p>정하신 것만 업체에 연결합니다. 팔리지도, 넘어가지도 않는 것만 철거로 넘깁니다.</p>
+          <span class="tag">정하신 것만</span>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ================= HONEST ================= -->
+  <section class="section" id="honest" aria-labelledby="honest-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">미리 말씀드립니다</span>
+        <h2 id="honest-h">안 되는 것부터 말씀드립니다</h2>
+        <p class="sub">정식 오픈 전에 준비하면서, 기대하신 것과 다른 부분이 없도록 안 되는 것부터 적었습니다.</p>
+      </div>
+
+      <div class="honest">
+        <ul>
+          <li>
+            <svg width="17" height="17" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.8 8.4l3.1 3.1L13.2 4.6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <div>
+              <b>렌탈 넘기기는 렌탈사 승인을 받아야 합니다.</b>
+              넘길 사장님이 있어도 렌탈사가 승인하지 않으면 넘길 수 없습니다. 연체나 계약 위반이 있으면 더 어렵습니다. 그냥 해지하는 게 나을 때는 그렇게 말씀드립니다.
+            </div>
+          </li>
+          <li>
+            <svg width="17" height="17" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.8 8.4l3.1 3.1L13.2 4.6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <div>
+              <b>“무조건 팔린다”는 안 됩니다.</b>
+              기종·연식·상태·남은 약정에 따라 팔리지 않는 기기도 있습니다. 팔 수 있는지부터 말씀드리고, 안 되면 철거 쪽 금액을 알려드립니다.
+            </div>
+          </li>
+          <li>
+            <svg width="17" height="17" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.8 8.4l3.1 3.1L13.2 4.6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <div>
+              <b>돈부터 달라고 하지 않습니다.</b>
+              견적과 시세 안내는 무료입니다. 실제 처리 비용은 금액을 확정한 뒤에만 나갑니다.
+            </div>
+          </li>
+          <li>
+            <svg width="17" height="17" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.8 8.4l3.1 3.1L13.2 4.6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <div>
+              <b>아직 업체가 정해지지 않았습니다.</b>
+              정식 오픈 전이라 접수 사례를 모으는 중입니다. 그래서 처리 일정이 조금 늦어질 수 있습니다.
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FORM ================= -->
+  <!--
+    INTEGRATION (구글폼 연결 — 2026-11-30 적용)
+    - 접수는 구글폼이 받습니다. 이 페이지는 5문항을 검증한 뒤 모달에서 폼으로 넘깁니다.
+    - 폼 링크는 스크립트의 FORM_BASE 이고, 문항별 prefill entry ID는 FORM_ENTRY 입니다.
+      문항·보기를 폼에서 고치면 entry ID와 FORM_OPTION 매핑도 함께 고쳐야 합니다.
+    - 자체 접수로 바꿀 경우: fetch('/api/quote', {...}) 한 줄을 modal open 앞에 넣습니다.
+    - 어느 쪽이든 '접수 완료' 문구는 실제로 저장된 뒤에만 보여주세요.
+      지금은 폼에서 '제출'을 눌러야 접수가 되므로, 이 페이지는 완료를 주장하지 않습니다.
+  -->
+  <section class="section section-soft" id="quote" aria-labelledby="quote-h">
+    <div class="wrap">
+      <div class="sec-head" style="margin:0 auto;text-align:center">
+        <span class="kicker">무료 확인</span>
+        <h2 id="quote-h">5가지만 적어 주세요</h2>
+        <p class="sub">내 기기를 팔든, 렌탈을 넘기든, 아는 만큼만 적어 주세요. 모르는 건 “잘 모르겠습니다”로 두셔도 되고, 영업일 24시간 안에 연락드립니다.</p>
+      </div>
+
+      <div class="form-shell">
+        <form class="form-card" id="quoteForm" novalidate>
+          <div class="form-top">
+            <span class="pill">1분이면 끝</span>
+            <span class="time">접수만 해서는 돈이 나가지 않습니다</span>
+          </div>
+
+          <!-- Q1 -->
+          <fieldset class="q">
+            <legend><span class="qn">1</span><span>지역과 업종<small>매장이 있는 지역과 업종을 알려주세요</small></span></legend>
+            <div class="field-grid">
+              <div class="field">
+                <label class="lbl" for="area">지역</label>
+                <input type="text" id="area" name="area" placeholder="예: 서울 강남구" autocomplete="address-level2">
+                <p class="err" id="areaErr">지역을 입력해 주세요.</p>
+              </div>
+              <div class="field">
+                <label class="lbl" for="biz">업종</label>
+                <select id="biz" name="biz">
+                  <option value="">선택해 주세요</option>
+                  <option>한식 · 고깃집 · 구이</option>
+                  <option>카페 · 디저트 · 베이커리</option>
+                  <option>일식 · 중식 · 양식</option>
+                  <option>주점 · 호프 · 바</option>
+                  <option>프랜차이즈 · 체인</option>
+                  <option>기타 업종</option>
+                </select>
+                <p class="err" id="bizErr">업종을 선택해 주세요.</p>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- Q2 -->
+          <fieldset class="q">
+            <legend><span class="qn">2</span><span>기기 종류<small>해당하는 걸 모두 골라주세요</small></span></legend>
+            <div class="opts two">
+              <label class="opt"><input type="checkbox" name="device" value="서빙로봇"><span>서빙로봇</span></label>
+              <label class="opt"><input type="checkbox" name="device" value="테이블오더"><span>테이블오더</span></label>
+              <label class="opt"><input type="checkbox" name="device" value="키오스크(무인 주문)"><span>키오스크</span></label>
+              <label class="opt"><input type="checkbox" name="device" value="주방기기"><span>주방기기</span></label>
+              <label class="opt"><input type="checkbox" name="device" value="POS·CCTV·집기"><span>POS · CCTV · 집기</span></label>
+              <label class="opt"><input type="checkbox" name="device" value="기타 설비"><span>기타</span></label>
+            </div>
+            <p class="err" id="deviceErr">기기 종류를 하나 이상 골라주세요.</p>
+          </fieldset>
+
+          <!-- Q3 -->
+          <fieldset class="q">
+            <legend><span class="qn">3</span><span>렌탈인지 내 기기인지<small>렌탈이면 약정이 남았는지도 알려주세요</small></span></legend>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="own" value="렌탈 (약정 중)"><span>렌탈 중입니다 (약정 남음)</span></label>
+              <label class="opt"><input type="radio" name="own" value="약정 만료·완납 (내 소유)"><span>약정이 끝났거나 완납했습니다</span></label>
+              <label class="opt"><input type="radio" name="own" value="잘 모르겠음"><span>잘 모르겠습니다</span></label>
+            </div>
+            <p class="err" id="ownErr">렌탈인지 내 기기인지 골라주세요.</p>
+          </fieldset>
+
+          <!-- Q4 -->
+          <fieldset class="q">
+            <legend><span class="qn">4</span><span>원하시는 처리<small>진행하고 싶은 방법을 모두 골라주세요. 렌탈 넘기기는 접수 후 따로 안내드립니다</small></span></legend>
+            <div class="opts">
+              <label class="opt"><input type="checkbox" name="want" value="철거·매입"><span>철거하고 매입까지 받고 싶습니다</span></label>
+              <label class="opt"><input type="checkbox" name="want" value="이전설치"><span>새 매장으로 옮겨 설치하고 싶습니다</span></label>
+              <label class="opt"><input type="checkbox" name="want" value="단순 시세 문의"><span>시세만 먼저 알고 싶습니다</span></label>
+            </div>
+            <p class="err" id="wantErr">원하시는 처리를 하나 이상 골라주세요.</p>
+          </fieldset>
+
+          <!-- Q5 -->
+          <fieldset class="q">
+            <legend><span class="qn">5</span><span>연락받을 수단<small>한 가지만 골라주세요. 영업일 24시간 안에 연락드립니다.</small></span></legend>
+            <div class="opts three">
+              <label class="opt"><input type="radio" name="channel" value="카톡 ID"><span>카톡 ID</span></label>
+              <label class="opt"><input type="radio" name="channel" value="이메일"><span>이메일</span></label>
+              <label class="opt"><input type="radio" name="channel" value="휴대폰"><span>휴대폰</span></label>
+            </div>
+            <div class="field" style="margin-top:14px">
+              <label class="lbl" for="contact" id="contactLabel">연락처</label>
+              <input type="text" id="contact" name="contact" placeholder="연락받을 수단을 먼저 골라주세요" autocomplete="off">
+              <p class="err" id="contactErr">연락처를 입력해 주세요.</p>
+            </div>
+            <p class="err" id="channelErr">연락 수단을 하나 골라주세요.</p>
+          </fieldset>
+
+          <div class="q">
+            <label class="consent" for="agree">
+              <input type="checkbox" id="agree" name="agree">
+              <span>
+                <b>개인정보 수집·이용에 동의합니다. (필수)</b>
+                <span class="fine">수집 항목: 지역·업종, 기기 종류, 보유 형태, 희망 처리, 연락처, AI 상담 요약(약정 기간·월 렌탈료·폐업 시점) &nbsp;|&nbsp; 이용 목적: 견적·시세 안내 및 상담 &nbsp;|&nbsp; 보유 기간: 상담 종료 후 30일 이내 파기 &nbsp;|&nbsp; 동의를 거부하실 수 있으나, 이 경우 견적 안내가 어렵습니다. 자세한 내용은 <a href="privacy.html">개인정보처리방침</a>을 확인해 주세요.</span>
+              </span>
+            </label>
+            <p class="err" id="agreeErr">개인정보 수집·이용에 동의해 주세요.</p>
+          </div>
+
+          <div class="submit-area">
+            <button type="submit" class="btn btn-primary btn-block btn-lg">
+              무료로 확인받기
+              <svg class="arw" width="17" height="17" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8h9M8.5 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <p class="submit-note">지금은 돈이 나가지 않습니다 · 영업일 24시간 안에 연락드립니다</p>
+          </div>
+
+          <div class="preopen-note">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.6" stroke="currentColor" stroke-width="1.4"/><path d="M8 4.9v.1M8 7.1v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <span><b>아직 정식 오픈 전입니다.</b> 실제 처리할 업체는 내용을 확인한 뒤에 알려드립니다.</span>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="section" id="faq" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="sec-head" style="margin:0 auto;text-align:center">
+        <span class="kicker">FAQ</span>
+        <h2 id="faq-h">자주 묻는 질문</h2>
+      </div>
+
+      <div class="faq">
+        <details>
+          <summary>내 기기 팔기는 어떻게 하나요?<span class="pm" aria-hidden="true"></span></summary>
+          <div class="a">
+            <p>내가 산 기기를 사 갈 업체를 찾아 연결해 드리는 일입니다. 기종·연식·상태를 보고 어디에 얼마에 팔 수 있는지 먼저 알려드립니다.</p>
+            <p>시세는 기기마다 달라서 접수 전에 정확한 금액을 약속드리지는 않습니다. 대신 팔릴 수 있는지부터 확인해서 말씀드리고, 금액을 보고 진행할지 정하시면 됩니다.</p>
+          </div>
+        </details>
+        <details>
+          <summary>렌탈 넘기기는 어떻게 진행되나요?<span class="pm" aria-hidden="true"></span></summary>
+          <div class="a">
+            <p>약정이 남은 렌탈 기기를 새로 여는 사장님께 넘기고, 렌탈사에 명의 이전을 신청하는 구조입니다. 폐업하시는 분은 위약금·철거비를 아끼고, 인수하시는 분은 긴 약정 대신 짧은 기간으로 쓰실 수 있습니다.</p>
+            <p>렌탈사 심사와 승인이 있어야 하고, 연체나 계약 위반이 있으면 안 될 수 있습니다. 넘기지 못하면 해지 위약금과 넘길 때 드는 비용을 나란히 계산해 알려드립니다.</p>
+          </div>
+        </details>
+        <details>
+          <summary>렌탈 중인 기기도 옮길 수 있나요?<span class="pm" aria-hidden="true"></span></summary>
+          <div class="a">
+            <p>계약 조건에 따라 다릅니다. 렌탈 기기는 렌탈사 승인과 시공이 필요한 경우가 많아서, 마음대로 옮기면 계약 위반이 될 수 있습니다.</p>
+            <p>접수해 주시면 렌탈사와 계약 상태를 확인하고, 옮길 수 있는지·비용은 얼마인지 먼저 알려드립니다. 그다음에 진행할지 정하시면 됩니다.</p>
+          </div>
+        </details>
+        <details>
+          <summary>렌탈 위약금이 큰데 어떻게 하나요?<span class="pm" aria-hidden="true"></span></summary>
+          <div class="a">
+            <p>위약금은 보통 남은 렌탈료의 일정 비율에 철거비를 더해 계산합니다. 계약서에 적힌 계산식이 기준입니다.</p>
+            <p>남은 약정을 다른 사장님께 넘기면 위약금보다 덜 나갈 수 있습니다. 다만 넘길 사람이 없으면 넘길 수 없습니다. 그래서 두 방법의 금액을 나란히 계산해 알려드립니다.</p>
+          </div>
+        </details>
+        <details>
+          <summary>사진을 꼭 보내야 하나요?<span class="pm" aria-hidden="true"></span></summary>
+          <div class="a">
+            <p>접수할 때는 필요 없습니다. 연락이 닿은 뒤 기종과 상태를 확인할 때 몇 장 부탁드립니다. 사진이 있으면 시세가 훨씬 정확해집니다.</p>
+          </div>
+        </details>
+        <details>
+          <summary>비용은 얼마인가요?<span class="pm" aria-hidden="true"></span></summary>
+          <div class="a">
+            <p>견적과 시세 안내는 무료입니다. 철거·이전을 실제로 진행할 때만 비용이 나가고, 금액은 진행 전에 확정해서 알려드립니다.</p>
+            <p>파는 건 반대로 저희가 사장님께 돈을 드리는 쪽이라, 기기 상태에 따라 금액이 달라집니다.</p>
+          </div>
+        </details>
+        <details>
+          <summary>개인정보는 어떻게 쓰나요?<span class="pm" aria-hidden="true"></span></summary>
+          <div class="a">
+            <p>견적과 상담 목적으로만 씁니다. 제3자에게 팔거나 넘기지 않고, 상담이 끝나면 30일 안에 지웁니다.</p>
+            <p>연락은 카톡 ID·이메일·휴대폰 중 하나만 받습니다. 필요 없는 정보는 묻지 않습니다.</p>
+            <p>자세한 내용은 <a href="privacy.html">개인정보처리방침</a>에서 확인하실 수 있습니다.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CTA BAND ================= -->
+  <section class="cta-band" aria-labelledby="cta-h">
+    <div class="wrap cta-inner">
+      <div>
+        <h2 id="cta-h">버리기 전에, 팔고 넘기세요</h2>
+        <p>5가지만 적으면 끝 · 영업일 24시간 안에 무료 확인 · 진행 전 금액 확정</p>
+      </div>
+      <div class="btn-wrap">
+        <a class="btn btn-lg" href="#quote">
+          무료로 확인하기
+          <svg class="arw" width="17" height="17" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8h9M8.5 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <div class="foot-brand">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" style="width:26px;height:26px;border-radius:8px">
+            <rect width="32" height="32" rx="9" fill="#3182F6"/>
+            <path d="M10.5 17.5v5.2h11v-5.2" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <path d="M16 19V9" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"/>
+            <path d="M12.4 12.4 16 8.8l3.6 3.6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          </svg>
+          <span class="brand-name">매장비움</span>
+        </div>
+        <p class="foot-desc">
+          폐업·이전하는 매장의 서빙로봇, 테이블오더, 키오스크, 주방기기를 내 기기는 팔고 렌탈은 넘기는 쪽으로 먼저 확인해 드리는 상담 페이지입니다.
+          정식 오픈 전이라 접수도 안내도 무료입니다.
+        </p>
+      </div>
+
+      <div class="foot-links">
+        <a href="mailto:pepsizeroisking@gmail.com">문의: pepsizeroisking@gmail.com</a>
+        <a href="privacy.html">개인정보처리방침</a>
+        <a href="#quote">무료로 확인</a>
+        <a href="#faq">자주 묻는 질문</a>
+      </div>
+    </div>
+
+    <div class="foot-note">
+      <p>이 페이지는 서비스 준비 단계의 안내 페이지입니다. 표시된 브랜드명은 임시 이름이고, 실제 처리 업체·일정·금액은 접수 후에 따로 알려드립니다.</p>
+      <p>담당: 매장비움 고객상담</p>
+    </div>
+
+    <p class="copyright">© 2026 매장비움. All rights reserved.</p>
+  </div>
+</footer>
+
+<!-- ================= MOBILE CTA ================= -->
+<div class="mobile-cta" id="mobileCta">
+  <a class="btn btn-primary" href="#quote">
+    팔기·넘기기 무료 확인
+    <svg class="arw" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8h9M8.5 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
+</div>
+
+<!-- ================= MODAL ================= -->
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="sheet" role="document">
+    <h3 id="modalTitle">입력 내용을 확인해 주세요</h3>
+    <p class="sub">보낼 내용을 한 번 봐 주세요. 고칠 게 있으면 닫고 수정하시면 됩니다.</p>
+    <pre class="summary" id="summaryText"></pre>
+    <div class="draft">
+      구글폼으로 넘어가면 위 내용이 <strong>미리 채워진 채로</strong> 열립니다.
+      폼에서 <strong>제출</strong>을 눌러야 접수가 끝나고, 지금은 돈이 나가지 않습니다.
+    </div>
+    <div class="sheet-actions">
+      <a class="btn btn-primary btn-sm" id="formBtn" href="#" target="_blank" rel="noopener">구글폼으로 바로 접수하기</a>
+      <button type="button" class="btn btn-outline btn-sm" id="copyBtn">내용 복사하기</button>
+      <button type="button" class="btn btn-outline btn-sm" id="closeBtn">닫고 수정하기</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite">복사했습니다</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var form     = document.getElementById('quoteForm');
+  var modal    = document.getElementById('modal');
+  var summary  = document.getElementById('summaryText');
+  var toast    = document.getElementById('toast');
+  var copyBtn  = document.getElementById('copyBtn');
+  var closeBtn = document.getElementById('closeBtn');
+  var formBtn  = document.getElementById('formBtn');
+  var contact  = document.getElementById('contact');
+  var contactLabel = document.getElementById('contactLabel');
+  var mobileCta = document.getElementById('mobileCta');
+  var lastFocus = null;
+
+  /* =========================================================
+     구글폼 연결 정보 (2026-11-30)
+     - FORM_BASE : 접수 폼 주소
+     - FORM_ENTRY: 문항별 prefill entry ID (폼 렌더링 데이터 기준)
+     - FORM_OPTION: 랜딩 화면의 보기 값 → 폼의 실제 보기 문구
+       (둘 글자가 다르면 폼에서 그 문항만 빈칸으로 뜨므로 정확히 맞춰야 함)
+     ========================================================= */
+  var FORM_BASE = 'https://docs.google.com/forms/d/e/1FAIpQLSfQu7q7n6uwg67rdENX9gL8Uxbm5icE-yhh7tdWOOSLR49ZNw/viewform';
+  var FORM_ENTRY = {
+    area:    '549446693',
+    biz:     '1819804946',
+    device:  '957390312',
+    own:     '593979652',
+    want:    '1899605155',
+    channel: '1736187501',
+    contact: '1051256112',
+    agree:   '1262291507',
+    source:  '1430771346'
+  };
+  var FORM_OPTION = {
+    device: {
+      'POS·CCTV·집기': 'POS · CCTV · 집기'
+    },
+    own: {
+      '렌탈 (약정 중)': '렌탈 중입니다 (약정 남음)',
+      '약정 만료·완납 (내 소유)': '약정이 끝났거나 완납했습니다',
+      '잘 모르겠음': '잘 모르겠습니다'
+    },
+    want: {
+      '철거·매입': '철거하고 매입까지 받고 싶습니다',
+      '이전설치': '새 매장으로 옮겨 설치하고 싶습니다',
+      '단순 시세 문의': '시세만 먼저 알고 싶습니다'
+    }
+  };
+  var FORM_AGREE = '위 내용을 확인했고, 개인정보 수집·이용에 동의합니다. (필수)';
+  var FORM_SOURCE = '직접';
+
+  function formValue(kind, v) {
+    var m = FORM_OPTION[kind];
+    return (m && m[v]) ? m[v] : v;
+  }
+
+  function buildFormUrl(data) {
+    var parts = ['usp=pp_url'];
+    function add(key, val) {
+      if (!val) return;
+      parts.push('entry.' + FORM_ENTRY[key] + '=' + encodeURIComponent(val));
+    }
+    add('area', data.area);
+    add('biz', data.biz);
+    data.devices.forEach(function (v) { add('device', formValue('device', v)); });
+    add('own', formValue('own', data.own));
+    data.wants.forEach(function (v) { add('want', formValue('want', v)); });
+    add('channel', data.channel);
+    add('contact', data.contact);
+    add('agree', FORM_AGREE);
+    add('source', FORM_SOURCE);
+    return FORM_BASE + '?' + parts.join('&');
+  }
+
+  /* ---- 연락 수단에 따라 라벨/입력형식 변경 ---- */
+  var channels = {
+    '카톡 ID': { label: '카카오톡 ID', ph: '예: bium1234 (오픈채팅 ID도 가능)', type: 'text',  ac: 'off' },
+    '이메일' : { label: '이메일',     ph: '예: name@example.com',              type: 'email', ac: 'email' },
+    '휴대폰' : { label: '휴대폰 번호', ph: '예: 010-0000-0000',                type: 'tel',   ac: 'tel' }
+  };
+
+  form.addEventListener('change', function (e) {
+    if (e.target.name === 'channel') {
+      var cfg = channels[e.target.value];
+      if (cfg) {
+        contactLabel.textContent = cfg.label + ' (답변 받으실 곳)';
+        contact.placeholder = cfg.ph;
+        contact.type = cfg.type;
+        contact.setAttribute('autocomplete', cfg.ac);
+      }
+      clearErr('channel');
+    }
+    if (e.target.name === 'device') clearErr('device');
+    if (e.target.name === 'want')   clearErr('want');
+    if (e.target.name === 'own')    clearErr('own');
+    if (e.target.id === 'agree')    clearErr('agree');
+  });
+  form.addEventListener('input', function (e) {
+    if (e.target.id === 'area')    clearErr('area');
+    if (e.target.id === 'contact') clearErr('contact');
+    if (e.target.id === 'biz')     clearErr('biz');
+  });
+
+  function errEl(key) { return document.getElementById(key + 'Err'); }
+  function showErr(key, field) {
+    var el = errEl(key);
+    if (el) el.classList.add('show');
+    if (field) field.classList.add('invalid');
+  }
+  function clearErr(key) {
+    var el = errEl(key);
+    if (el) el.classList.remove('show');
+    var f = document.getElementById(key === 'channel' ? 'contact' : key);
+    if (f) f.classList.remove('invalid');
+  }
+
+  function checkedValues(name) {
+    return Array.prototype.slice
+      .call(form.querySelectorAll('input[name="' + name + '"]:checked'))
+      .map(function (i) { return i.value; });
+  }
+
+  /* ---- 검증 ---- */
+  function validate(data) {
+    var ok = true;
+    form.querySelectorAll('.invalid').forEach(function (el) { el.classList.remove('invalid'); });
+    form.querySelectorAll('.err.show').forEach(function (el) { el.classList.remove('show'); });
+
+    if (!data.area) { showErr('area', document.getElementById('area')); ok = false; }
+    if (!data.biz)  { showErr('biz',  document.getElementById('biz'));  ok = false; }
+    if (!data.devices.length) { showErr('device'); ok = false; }
+    if (!data.own)  { showErr('own'); ok = false; }
+    if (!data.wants.length)   { showErr('want'); ok = false; }
+    if (!data.channel) { showErr('channel'); ok = false; }
+
+    if (data.channel && !data.contact) {
+      showErr('contact', contact); ok = false;
+    } else if (data.channel && data.contact) {
+      if (data.channel === '이메일' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(data.contact)) {
+        showErr('contact', contact); ok = false;
+        errEl('contact').textContent = '이메일 형식을 확인해 주세요.';
+      } else if (data.channel === '휴대폰' && !/^0\d{1,2}-?\d{3,4}-?\d{4}$/.test(data.contact.replace(/\s/g, ''))) {
+        showErr('contact', contact); ok = false;
+        errEl('contact').textContent = '휴대폰 번호를 확인해 주세요. (예: 010-0000-0000)';
+      } else {
+        errEl('contact').textContent = '연락처를 입력해 주세요.';
+      }
+    }
+
+    if (!data.agree) { showErr('agree'); ok = false; }
+    return ok;
+  }
+
+  /* ---- 제출 ---- */
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    var data = {
+      area:    document.getElementById('area').value.trim(),
+      biz:     document.getElementById('biz').value,
+      devices: checkedValues('device'),
+      own:     checkedValues('own')[0] || '',
+      wants:   checkedValues('want'),
+      channel: checkedValues('channel')[0] || '',
+      contact: contact.value.trim(),
+      agree:   document.getElementById('agree').checked
+    };
+
+    if (!validate(data)) {
+      var firstErr = form.querySelector('.err.show');
+      if (firstErr) firstErr.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+
+    var today = new Date();
+    var stamp = today.getFullYear() + '-' +
+                String(today.getMonth() + 1).padStart(2, '0') + '-' +
+                String(today.getDate()).padStart(2, '0');
+
+    summary.textContent =
+      '[매장비움 견적 요청]\n' +
+      '지역: ' + data.area + '\n' +
+      '업종: ' + data.biz + '\n' +
+      '기기: ' + data.devices.map(function (v) { return formValue('device', v); }).join(', ') + '\n' +
+      '렌탈인지 내 기기인지: ' + formValue('own', data.own) + '\n' +
+      '원하시는 처리: ' + data.wants.map(function (v) { return formValue('want', v); }).join(', ') + '\n' +
+      '연락 수단: ' + data.channel + ' / ' + data.contact + '\n' +
+      '접수일: ' + stamp;
+
+    formBtn.href = buildFormUrl(data);
+    openModal();
+  });
+
+  /* ---- 모달 ---- */
+  function openModal() {
+    lastFocus = document.activeElement;
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    if (mobileCta) mobileCta.classList.remove('show');
+    formBtn.focus();
+  }
+  function closeModal() {
+    modal.hidden = true;
+    document.body.style.overflow = '';
+    if (lastFocus) lastFocus.focus();
+  }
+
+  closeBtn.addEventListener('click', closeModal);
+  modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !modal.hidden) closeModal();
+    if (e.key === 'Tab' && !modal.hidden) {
+      var f = modal.querySelectorAll('button, a[href]');
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+
+  /* ---- 복사 ---- */
+  copyBtn.addEventListener('click', function () {
+    var text = summary.textContent;
+    function done() { showToast('복사했습니다'); }
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); done(); }
+      catch (err) { showToast('복사가 안 되면 내용을 길게 눌러 복사해 주세요'); }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(fallback);
+    } else {
+      fallback();
+    }
+  });
+
+  var toastTimer;
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 2200);
+  }
+
+  /* ---- 부드러운 이동 ---- */
+  document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var id = a.getAttribute('href').slice(1);
+      var target = document.getElementById(id);
+      if (!target) return;
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (id === 'quote') {
+        var first = document.getElementById('area');
+        setTimeout(function () { first.focus({ preventScroll: true }); }, 420);
+      }
+    });
+  });
+
+  /* ---- 모바일 플로팅 CTA : 히어로를 지나면 표시, 접수 폼이 보이면 숨김 ---- */
+  if (mobileCta) {
+    var quoteSec = document.getElementById('quote');
+    var quoteOnScreen = false;
+    var onScroll = function () {
+      if (window.scrollY > 560 && !quoteOnScreen && modal.hidden) mobileCta.classList.add('show');
+      else mobileCta.classList.remove('show');
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    if (quoteSec && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        quoteOnScreen = entries[0].isIntersecting;
+        onScroll();
+      }, { threshold: 0.05 }).observe(quoteSec);
+    }
+    onScroll();
+  }
+})();
+</script>
+</body>
+</html>

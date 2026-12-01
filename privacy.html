@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>개인정보 처리방침 — 매장비움</title>
+<meta name="description" content="매장비움 상담 접수에 관한 개인정보 처리방침입니다. 수집 항목, 이용 목적, 보유·파기 기간, 정보주체의 권리를 안내합니다.">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="robots" content="index, follow">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" as="style" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
+<style>
+  /* ============ Toss Payments design tokens (index.html과 동일) ============ */
+  :root{
+    --bg:#FFFFFF;
+    --bg-soft:#F9FAFB;
+    --bg-grey:#F2F4F6;
+    --ink:#191F28;
+    --ink-2:#4E5968;
+    --muted:#8B95A1;
+    --line:#E5E8EB;
+    --line-soft:#F2F4F6;
+    --blue:#3182F6;
+    --blue-hover:#1B64DA;
+    --blue-tint:#E8F3FF;
+    --blue-50:#F5F9FF;
+    --radius-md:16px;
+    --radius:20px;
+    --shadow-card:0 1px 2px rgba(25,31,40,.03), 0 10px 30px -18px rgba(25,31,40,.18);
+    --font:"Wanted Sans Variable", "Wanted Sans", "Noto Sans KR", -apple-system, BlinkMacSystemFont,
+           "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", system-ui, sans-serif;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:var(--font);font-size:16px;line-height:1.72;
+    letter-spacing:-.012em;font-variant-numeric:tabular-nums;
+    -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+    word-break:keep-all;overflow-wrap:break-word;
+  }
+  h1,h2,h3,p,ul,ol{margin:0}
+  ul,ol{padding:0;list-style:none}
+  a{color:var(--blue)}
+  .wrap{width:100%;max-width:820px;margin:0 auto;padding:0 20px}
+  @media (min-width:768px){.wrap{padding:0 32px}}
+
+  header{
+    position:sticky;top:0;z-index:20;
+    background:rgba(255,255,255,.82);
+    backdrop-filter:saturate(160%) blur(16px);-webkit-backdrop-filter:saturate(160%) blur(16px);
+    border-bottom:1px solid rgba(229,232,235,.7);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px}
+  .brand{display:inline-flex;align-items:center;gap:9px;text-decoration:none}
+  .brand svg{width:30px;height:30px;border-radius:9px;display:block}
+  .brand span{font-weight:800;letter-spacing:-.03em;font-size:18px;color:var(--ink)}
+  .nav a.back{
+    font-size:13.5px;font-weight:700;color:var(--blue);text-decoration:none;
+    display:inline-flex;align-items:center;gap:5px;
+    border-radius:999px;padding:9px 14px;background:var(--blue-tint);
+    transition:background-color .15s ease, color .15s ease;
+  }
+  .nav a.back:hover{background:#D8EAFE;color:var(--blue-hover)}
+
+  main{
+    padding:52px 0 8px;background:
+      radial-gradient(680px 320px at 90% -14%, var(--blue-tint) 0%, rgba(232,243,255,0) 68%),
+      #FFFFFF;
+  }
+  .page-head{margin-bottom:30px}
+  .kicker{display:inline-block;font-size:13px;font-weight:800;letter-spacing:.01em;color:var(--blue)}
+  h1{font-size:clamp(25px,4.4vw,34px);line-height:1.32;letter-spacing:-.032em;margin-top:10px;color:var(--ink);font-weight:800}
+  .lead{color:var(--ink-2);font-size:14.5px;line-height:1.78;margin-top:14px;max-width:60ch}
+  .lead .date{display:inline-block;margin-top:10px;font-size:12.5px;font-weight:700;color:var(--blue-hover);
+    background:var(--blue-tint);border-radius:999px;padding:5px 12px}
+
+  .card{
+    background:#fff;border-radius:var(--radius);
+    box-shadow:var(--shadow-card);padding:26px 22px;margin-bottom:10px;
+  }
+  @media (min-width:640px){.card{padding:30px 30px}}
+  h2{
+    font-size:17px;letter-spacing:-.025em;margin-bottom:12px;color:var(--ink);font-weight:700;
+    display:flex;gap:10px;align-items:flex-start;line-height:1.45;
+  }
+  h2 .no{
+    flex:0 0 auto;min-width:24px;height:24px;border-radius:8px;display:inline-grid;place-items:center;
+    background:var(--blue);color:#fff;
+    font-size:12px;font-weight:800;margin-top:1px;
+  }
+  p{color:var(--ink-2);font-size:14.5px;line-height:1.78}
+  p + p{margin-top:9px}
+  strong{color:var(--ink);font-weight:700}
+  ul.dot{margin-top:12px;display:grid;gap:7px}
+  ul.dot > li{
+    color:var(--ink-2);font-size:14.5px;padding-left:15px;position:relative;line-height:1.7;
+  }
+  ul.dot > li::before{
+    content:"";position:absolute;left:0;top:.72em;width:5px;height:5px;
+    border-radius:50%;background:var(--blue);opacity:.55;
+  }
+  .box{
+    background:var(--blue-50);border-radius:12px;
+    padding:15px 17px;margin-top:14px;
+  }
+  .box p{color:var(--ink-2);font-size:13.5px;line-height:1.72}
+
+  .contact{
+    background:var(--bg-grey);
+    border-radius:var(--radius);
+    padding:26px 22px;margin:20px 0 16px;
+  }
+  @media (min-width:640px){.contact{padding:28px 30px}}
+  .contact .strong{font-weight:700;color:var(--ink)}
+  .contact a{font-weight:700;text-decoration:none;color:var(--blue)}
+  .contact a:hover{text-decoration:underline;text-underline-offset:2px}
+  .note{color:var(--muted);font-size:12.5px;line-height:1.7}
+
+  footer{padding:28px 0 52px;border-top:1px solid var(--line);margin-top:24px;background:var(--bg-soft)}
+  .foot{color:var(--muted);font-size:12.5px;line-height:1.8;display:grid;gap:6px}
+  .foot a{color:var(--muted);text-decoration:none}
+  .foot a:hover{color:var(--blue)}
+  .foot .strong{color:var(--ink-2);font-weight:700}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="index.html" aria-label="매장비움 홈">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <defs><linearGradient id="lgP" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3182F6"/><stop offset="1" stop-color="#1B64DA"/></linearGradient></defs>
+        <rect width="32" height="32" rx="9" fill="url(#lgP)"/>
+        <path d="M10.5 17.5v5.2h11v-5.2" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <path d="M16 19V9" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"/>
+        <path d="M12.4 12.4 16 8.8l3.6 3.6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      </svg>
+      <span>매장비움</span>
+    </a>
+    <a class="back" href="index.html">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M9.5 3.5 5 8l4.5 4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      견적 안내로 돌아가기
+    </a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="page-head">
+      <span class="kicker">Privacy Policy</span>
+      <h1>개인정보 처리방침</h1>
+      <p class="lead">
+        매장비움(이하 "운영자")은 「개인정보 보호법」 제30조에 따라 정보주체의 개인정보를 보호하고,
+        이와 관련한 고충을 신속하게 처리할 수 있도록 다음과 같이 개인정보 처리방침을 공개합니다.
+        <span class="date">시행일 2026년 11월 30일</span>
+      </p>
+    </div>
+
+    <section class="card">
+      <h2><span class="no">1</span>개인정보 처리의 목적</h2>
+      <p>운영자는 다음의 목적으로만 개인정보를 처리합니다. 처리한 개인정보는 아래 목적 이외의 용도로는 이용하지 않습니다.</p>
+      <ul class="dot">
+        <li>상담 접수 내용 확인 및 상담 응대</li>
+        <li>견적·시세 안내 및 기기 처리 방법 안내</li>
+        <li>접수 이력 관리</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2><span class="no">2</span>수집하는 개인정보 항목</h2>
+      <p>상담 접수 시 아래 항목을 수집합니다.</p>
+      <ul class="dot">
+        <li>필수: 매장 지역, 업종, 정리할 기기 종류, 기기 보유 형태, 원하시는 처리, 연락 수단, 연락처</li>
+        <li>선택: 유입 경로(채널 구분용, 응답하지 않아도 접수됩니다)</li>
+        <li>AI 1차 상담을 거친 경우: 상담에서 고른 내용(렌탈 약정 기간, 월 렌탈료, 폐업 예정 시점, 지원금 확인 여부)이 유입 경로 항목에 짧게 요약되어 함께 접수됩니다</li>
+      </ul>
+      <div class="box">
+        <p><strong>수집하지 않는 항목:</strong> 주민등록번호, 사업자등록번호, 계좌번호, 카드번호는 수집하지 않습니다.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span class="no">3</span>개인정보의 처리 및 보유 기간</h2>
+      <p>상담 종료 후 <strong>30일 이내</strong>에 파기합니다.</p>
+      <p>다만 관계 법령에 따라 보존이 필요한 경우에는 해당 법령에서 정한 기간 동안 보관합니다.</p>
+    </section>
+
+    <section class="card">
+      <h2><span class="no">4</span>개인정보의 파기 절차 및 방법</h2>
+      <ul class="dot">
+        <li>파기 절차: 보유 기간이 끝나거나 처리 목적이 달성된 개인정보는 내부 절차에 따라 지체 없이 파기합니다.</li>
+        <li>파기 방법 — 전자적 파일 형태: 복구할 수 없는 방법으로 삭제</li>
+        <li>파기 방법 — 종이 문서 형태: 분쇄 또는 소각</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2><span class="no">5</span>개인정보의 제3자 제공</h2>
+      <p>접수 단계에서는 개인정보를 제3자에게 제공하지 않습니다.</p>
+      <p>실제 처리 업체를 연결하는 단계에서는, 제공받는 곳과 제공 항목을 미리 알려드리고 <strong>별도로 다시 동의를 받은 뒤에만</strong> 제공합니다. 동의하지 않으시면 제공하지 않으며, 그 경우 업체 연결 안내가 제한됩니다.</p>
+    </section>
+
+    <section class="card">
+      <h2><span class="no">6</span>개인정보 처리의 위탁</h2>
+      <p>현재 개인정보 처리를 외부에 위탁하지 않습니다. 접수는 Google 설문지(Google Forms)를 통해 이뤄지며, 응답은 Google의 개인정보 처리방침에 따라 저장됩니다.</p>
+      <p>이후 처리를 위탁하게 되는 경우에는 위탁받는 자와 위탁하는 업무의 내용을 이 방침을 통해 공개합니다.</p>
+    </section>
+
+    <section class="card">
+      <h2><span class="no">7</span>정보주체와 법정대리인의 권리·의무 및 행사 방법</h2>
+      <p>정보주체는 언제든지 다음의 권리를 행사할 수 있습니다.</p>
+      <ul class="dot">
+        <li>개인정보 열람 요구</li>
+        <li>오류 등이 있을 경우 정정 요구</li>
+        <li>삭제 요구</li>
+        <li>처리 정지 요구</li>
+        <li>수집·이용 동의의 철회</li>
+      </ul>
+      <p>권리 행사는 아래 담당 부서의 이메일로 요청하시면 지체 없이 조치하겠습니다. 대리인을 통한 행사도 가능합니다.</p>
+    </section>
+
+    <section class="card">
+      <h2><span class="no">8</span>개인정보 자동 수집 장치의 설치·운영 및 거부</h2>
+      <p>운영자의 안내 페이지는 방문자의 행태 정보를 수집하는 쿠키나 분석 도구를 사용하지 않습니다. 다만 접수에 이용하는 Google 설문지와 블로그 서비스(Blogger)는 각 서비스 제공자의 정책에 따라 쿠키를 사용할 수 있습니다.</p>
+    </section>
+
+    <section class="card">
+      <h2><span class="no">9</span>개인정보 보호 담당 부서</h2>
+      <p>운영자는 개인정보 처리와 관련한 문의, 불만 처리, 권리 행사를 위해 아래 담당 부서를 두고 있습니다.</p>
+      <ul class="dot">
+        <li>담당 부서: 매장비움 고객상담</li>
+        <li>연락처: <a href="mailto:pepsizeroisking@gmail.com">pepsizeroisking@gmail.com</a></li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2><span class="no">10</span>권익침해 구제 방법</h2>
+      <p>개인정보 침해에 대한 신고나 상담이 필요하신 경우 아래 기관에 문의하실 수 있습니다.</p>
+      <ul class="dot">
+        <li>개인정보 침해신고센터: (국번 없이) 118 / privacy.kisa.or.kr</li>
+        <li>개인정보 분쟁조정위원회: 1833-6972 / www.kopico.go.kr</li>
+        <li>대검찰청 사이버수사과: (국번 없이) 1301 / www.spo.go.kr</li>
+        <li>경찰청 사이버수사국: (국번 없이) 182 / ecrm.police.go.kr</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2><span class="no">11</span>개인정보 처리방침의 변경</h2>
+      <p>이 방침의 내용이 추가·삭제·수정되는 경우에는 변경 사항을 시행 7일 전부터 이 페이지에 공지합니다. 다만 정보주체의 권리에 중대한 변경이 있는 경우에는 30일 전부터 공지합니다.</p>
+      <p class="note">공고일: 2026년 11월 30일 · 시행일: 2026년 11월 30일</p>
+    </section>
+
+    <div class="contact">
+      <p><span class="strong">매장비움 고객상담</span> · <a href="mailto:pepsizeroisking@gmail.com">pepsizeroisking@gmail.com</a></p>
+      <p class="note">이 페이지는 서비스 준비 단계의 안내 페이지입니다. 표시된 브랜드명은 임시 이름입니다.</p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div><span class="strong">매장비움</span> — 폐업·이전 매장 설비 정리 (수요 확인 단계)</div>
+    <div>문의: <a href="mailto:pepsizeroisking@gmail.com">pepsizeroisking@gmail.com</a> &nbsp;·&nbsp; <a href="index.html">견적 안내</a> &nbsp;·&nbsp; 개인정보처리방침</div>
+    <div>© 2026 매장비움</div>
+  </div>
+</footer>
+
+</body>
+</html>
